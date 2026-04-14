@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Up — Sport Warm-Up Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --fire:#E8410A;--fire2:#FF6B35;--fire-bg:#FFF1EC;
+  --slate:#1A2744;--slate2:#2A3F6F;
+  --green:#1A6B3C;--green-bg:#EDFAF3;
+  --paper:#FAFAF8;--paper2:#F2F0EB;--paper3:#E8E4DC;
+  --ink:#0D0D0D;--ink2:#3A3A3A;--ink3:#888;
+  --white:#fff;--r:12px;--r-lg:20px;
+}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.hero{background:var(--slate);padding:64px 28px 80px;position:relative;overflow:hidden}
+.hgeo{position:absolute;right:-50px;top:-50px;width:320px;height:320px;border-radius:50%;border:60px solid rgba(232,65,10,0.13)}
+.hgeo2{position:absolute;left:-20px;bottom:10px;width:140px;height:140px;border-radius:50%;background:rgba(232,65,10,0.07)}
+.hgeo3{position:absolute;right:200px;bottom:-70px;width:200px;height:200px;border-radius:50%;border:32px solid rgba(255,255,255,0.04)}
+.hi{position:relative;z-index:1;max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,65,10,0.18);border:1px solid rgba(232,65,10,0.32);border-radius:30px;padding:5px 15px 5px 8px;margin-bottom:24px}
+.edot{width:8px;height:8px;border-radius:50%;background:var(--fire2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.etxt{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--fire2);letter-spacing:.09em;text-transform:uppercase}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,90px);font-weight:800;color:#fff;line-height:.95;letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--fire2)}
+.hero p{color:rgba(255,255,255,.5);font-size:16px;max-width:500px;line-height:1.75;margin-bottom:38px;font-weight:300}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hbtn{padding:14px 30px;border-radius:9px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;letter-spacing:.01em}
+.hbtn-f{background:var(--fire);color:#fff}
+.hbtn-f:hover{background:var(--fire2);transform:translateY(-2px)}
+.hbtn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.hbtn-o:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.hstats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.1);margin-top:52px;padding-top:36px;flex-wrap:wrap}
+.hstat{flex:1;min-width:120px;padding-right:36px}
+.hstat+.hstat{border-left:1px solid rgba(255,255,255,.1);padding-left:36px}
+.hsn{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1}
+.hsl{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:.06em;text-transform:uppercase}
+.sbar{background:var(--slate);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:100;box-shadow:0 2px 24px rgba(0,0,0,.28)}
+.sscroll{display:flex;overflow-x:auto;padding:0 28px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.sscroll::-webkit-scrollbar{display:none}
+.spill{display:flex;align-items:center;gap:7px;padding:17px 20px;cursor:pointer;font-size:13px;font-weight:500;color:rgba(255,255,255,.38);border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .18s;background:none;border-left:none;border-right:none;border-top:none;font-family:'Inter',sans-serif}
+.spill:hover{color:rgba(255,255,255,.78)}
+.spill.active{color:#fff;border-bottom-color:var(--fire2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.panel{display:none;padding:44px 0 70px}
+.panel.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.phdr{margin-bottom:30px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ptitle{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.psub{font-size:13px;color:var(--ink3);margin-top:3px}
+.flabel{font-size:12px;font-weight:600;color:var(--green);background:var(--green-bg);padding:6px 15px;border-radius:30px;border:1px solid rgba(26,107,60,.2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--paper3);overflow:hidden;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 52px rgba(0,0,0,.1)}
+.cacc{height:4px}
+.cacc.free{background:linear-gradient(90deg,#1A6B3C,#5DCAA5)}
+.cacc.pro{background:linear-gradient(90deg,var(--fire),var(--fire2))}
+.ctop{padding:22px 22px 14px}
+.cmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tag{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+.tag-f{background:var(--green-bg);color:var(--green);border:1px solid rgba(26,107,60,.2)}
+.tag-p{background:var(--fire-bg);color:var(--fire);border:1px solid rgba(232,65,10,.2)}
+.ptag{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--ink)}
+.ptag small{font-family:'Inter',sans-serif;font-size:11px;font-weight:400;color:var(--ink3)}
+.ctitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.cdesc{font-size:12px;color:var(--ink3);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 22px 14px}
+.chip{font-size:10px;padding:3px 9px;border-radius:20px;background:var(--paper2);color:var(--ink2);font-weight:500}
+.exlist{border-top:1px solid var(--paper2);padding:2px 0}
+.exrow{display:flex;align-items:flex-start;gap:10px;padding:10px 22px;border-bottom:1px solid var(--paper2)}
+.exrow:last-child{border-bottom:none}
+.exn{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--paper3);min-width:20px;padding-top:2px}
+.exb{flex:1}
+.exname{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.exname-text{flex:1}
+.vlink{font-size:10px;color:var(--fire);font-weight:700;background:var(--fire-bg);padding:3px 8px;border-radius:10px;border:1px solid rgba(232,65,10,.25);text-decoration:none;white-space:nowrap;transition:background .14s;display:inline-flex;align-items:center;gap:4px}
+.vlink:hover{background:#fcd9c8}
+.vlink-play{font-size:9px}
+.exnote{font-size:11px;color:var(--ink3);line-height:1.4}
+.exdur{font-size:10px;font-weight:700;color:var(--ink3);white-space:nowrap;padding-top:2px;font-family:'Syne',sans-serif}
+.lrow{padding:10px 22px;text-align:center;font-size:12px;color:var(--ink3);font-style:italic;background:var(--paper)}
+.cfoot{padding:14px 22px;background:var(--paper);border-top:1px solid var(--paper2)}
+.cbtn{width:100%;padding:12px;border-radius:9px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s;letter-spacing:.01em}
+.cbtn-f{background:var(--slate);color:#fff}.cbtn-f:hover{background:var(--slate2)}
+.cbtn-p{background:var(--fire);color:#fff}.cbtn-p:hover{background:var(--fire2)}
+.why{background:var(--slate);padding:64px 0;margin-top:12px}
+.why-h{font-family:'Syne',sans-serif;font-size:clamp(30px,4vw,46px);font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:8px}
+.why-s{color:rgba(255,255,255,.4);font-size:14px;margin-bottom:40px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:2px}
+.wcard{background:rgba(255,255,255,.04);padding:26px;transition:background .2s}
+.wcard:hover{background:rgba(255,255,255,.07)}
+.wn{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--fire2);line-height:1;margin-bottom:8px}
+.wt{font-size:14px;font-weight:600;color:#fff;margin-bottom:5px}
+.wb{font-size:12px;color:rgba(255,255,255,.44);line-height:1.65}
+/* MODALS */
+.ov{position:fixed;inset:0;background:rgba(6,10,22,.8);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.ov.open{display:flex}
+/* WORKOUT MODAL */
+.wm{background:var(--white);border-radius:var(--r-lg);width:100%;max-width:490px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 36px 90px rgba(0,0,0,.38)}
+.wmhd{background:var(--slate);padding:22px 24px;flex-shrink:0}
+.wsport{font-size:10px;font-weight:700;color:var(--fire2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.wmname{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:3px}
+.wmdesc{font-size:12px;color:rgba(255,255,255,.42)}
+.xbtn{background:rgba(255,255,255,.12);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.xbtn:hover{background:rgba(255,255,255,.24)}
+.wmbody{overflow-y:auto;flex:1}
+.tzone{background:var(--paper);padding:22px 24px;border-bottom:1px solid var(--paper2)}
+.tbig{font-family:'Syne',sans-serif;font-size:66px;font-weight:800;color:var(--slate);line-height:1;text-align:center}
+.tstep{font-size:13px;color:var(--ink3);text-align:center;margin-top:5px;height:18px}
+.tbtns{display:flex;gap:10px;margin-top:16px;justify-content:center}
+.tbtn{padding:10px 26px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s}
+.tbtn-p{background:var(--fire);color:#fff}.tbtn-p:hover{background:var(--fire2)}
+.tbtn-r{background:var(--paper2);color:var(--ink2);border:1px solid var(--paper3)}
+.slist{padding:4px 0}
+.srow{display:flex;gap:12px;padding:12px 24px;border-bottom:1px solid var(--paper2);align-items:flex-start}
+.srow:last-child{border-bottom:none}
+.sorb{width:34px;height:34px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--ink3);flex-shrink:0;transition:all .3s}
+.sorb.on{background:var(--fire);color:#fff;transform:scale(1.1)}.sorb.done{background:var(--green-bg);color:var(--green)}
+.sinfo{flex:1}
+.sname-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.sname{font-size:13px;font-weight:600;color:var(--ink)}
+.svid{font-size:10px;color:var(--fire);background:var(--fire-bg);border:1px solid rgba(232,65,10,.2);padding:3px 8px;border-radius:10px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.svid:hover{background:#fcd9c8}
+.sh{font-size:11px;color:var(--ink3);line-height:1.45}
+.st{font-size:10px;font-weight:700;color:var(--ink3);font-family:'Syne',sans-serif;margin-top:2px}
+/* UPGRADE MODAL */
+.um{background:var(--white);border-radius:var(--r-lg);width:100%;max-width:370px;overflow:hidden;box-shadow:0 36px 90px rgba(0,0,0,.38)}
+.utop{background:var(--slate);padding:34px 26px;text-align:center}
+.uring{width:64px;height:64px;border-radius:50%;background:var(--fire);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.ut{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.us{font-size:13px;color:rgba(255,255,255,.48);line-height:1.55}
+.ubody{padding:24px}
+.ufeats{list-style:none;margin-bottom:20px}
+.ufeat{padding:9px 0;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--paper2);display:flex;gap:10px;align-items:flex-start}
+.ufeat:last-child{border-bottom:none}
+.uck{color:var(--green);font-size:15px}
+.pbox{background:var(--fire-bg);border-radius:10px;padding:18px;text-align:center;margin-bottom:16px;border:1px solid rgba(232,65,10,.18)}
+.plbl{font-size:11px;font-weight:700;color:var(--fire);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.pbig{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;color:var(--ink);line-height:1}
+.pnote{font-size:11px;color:var(--ink3);margin-top:3px}
+.ubuy{width:100%;padding:15px;background:var(--fire);color:#fff;border:none;border-radius:9px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:9px;transition:all .18s;letter-spacing:.01em}
+.ubuy:hover{background:var(--fire2)}
+.uskip{width:100%;padding:12px;background:none;color:var(--ink3);border:1px solid var(--paper3);border-radius:9px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer}
+footer{background:var(--slate);color:rgba(255,255,255,.35);text-align:center;padding:28px;font-size:12px}
+footer strong{color:rgba(255,255,255,.65)}
+@media(max-width:640px){.hstat+.hstat{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;margin-top:8px}.hstats{flex-direction:column}.cgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hgeo"></div><div class="hgeo2"></div><div class="hgeo3"></div>
+  <div class="hi">
+    <div class="eyebrow"><div class="edot"></div><span class="etxt">Performance Warm-Up System</span></div>
+    <h1>Don't start<br><em>cold.</em></h1>
+    <p>Sport-specific warm-up routines built so you perform at 100% from the very first point, sprint, or swing — not the fifth. Click any exercise to watch a how-to video.</p>
+    <div class="hbtns">
+      <button class="hbtn hbtn-f" onclick="document.getElementById('routines').scrollIntoView({behavior:'smooth'})">Browse Routines</button>
+      <button class="hbtn hbtn-o" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">Why It Matters</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hsn">8</div><div class="hsl">Sports Covered</div></div>
+      <div class="hstat"><div class="hsn">40+</div><div class="hsl">Routines</div></div>
+      <div class="hstat"><div class="hsn">60+</div><div class="hsl">Video Demos</div></div>
+      <div class="hstat"><div class="hsn">100%</div><div class="hsl">Match Ready</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sbar" id="routines"><div class="sscroll" id="sscroll"></div></div>
+<div id="panels"></div>
+
+<div class="why" id="why">
+  <div class="wrap">
+    <div class="why-h">Why a proper warm-up<br>changes everything.</div>
+    <div class="why-s">The science behind starting right</div>
+    <div class="wgrid">
+      <div class="wcard"><div class="wn">20%</div><div class="wt">Faster contractions</div><div class="wb">Warm muscles fire 20% faster and are far less prone to tears than cold ones.</div></div>
+      <div class="wcard"><div class="wn">75%</div><div class="wt">More blood flow</div><div class="wb">Increases blood delivery to working muscles by up to 75%, delivering oxygen precisely.</div></div>
+      <div class="wcard"><div class="wn">+18%</div><div class="wt">Early performance</div><div class="wb">Athletes with structured warm-ups outperform cold starters by 12–18% in the opening minutes.</div></div>
+      <div class="wcard"><div class="wn">↓</div><div class="wt">Injury risk</div><div class="wb">Sport-specific movement primes joints, tendons, and nervous system against cold-start injuries.</div></div>
+      <div class="wcard"><div class="wn">5×</div><div class="wt">Neural priming</div><div class="wb">Specific movement patterns activate neural pathways so brain-to-muscle signals fire at full speed.</div></div>
+      <div class="wcard"><div class="wn">∞</div><div class="wt">Mental edge</div><div class="wb">A structured routine transitions your mind from rest to competition mode before the whistle blows.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer><strong>Prime Up</strong> &nbsp;·&nbsp; Sport-specific warm-up plans &nbsp;·&nbsp; Free baseline routines for every sport &nbsp;·&nbsp; Pro plans from $1.99</footer>
+
+<!-- WORKOUT MODAL -->
+<div class="ov" id="wovl">
+  <div class="wm">
+    <div class="wmhd">
+      <button class="xbtn" style="float:right" onclick="closeOv('wovl')">✕</button>
+      <div class="wsport" id="wsport"></div>
+      <div class="wmname" id="wname"></div>
+      <div class="wmdesc" id="wdesc"></div>
+    </div>
+    <div class="wmbody">
+      <div class="tzone">
+        <div class="tbig" id="tdisp">00:00</div>
+        <div class="tstep" id="tstep">Press play to begin</div>
+        <div class="tbtns">
+          <button class="tbtn tbtn-p" id="pbtn" onclick="toggleT()">▶ Start</button>
+          <button class="tbtn tbtn-r" onclick="resetT()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="slist" id="slist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div class="ov" id="uovl">
+  <div class="um">
+    <div class="utop">
+      <div class="uring">🔓</div>
+      <div class="ut" id="uname">Pro Routine</div>
+      <div class="us" id="udesc">Get instant access to the full targeted plan</div>
+    </div>
+    <div class="ubody">
+      <ul class="ufeats">
+        <li class="ufeat"><span class="uck">✓</span>Complete step-by-step routine with built-in timer</li>
+        <li class="ufeat"><span class="uck">✓</span>YouTube video link for every single exercise</li>
+        <li class="ufeat"><span class="uck">✓</span>Printable PDF version to take to the court</li>
+        <li class="ufeat"><span class="uck">✓</span>Sport-specific injury prevention coaching notes</li>
+        <li class="ufeat"><span class="uck">✓</span>Lifetime access — one-time payment, no subscription</li>
+      </ul>
+      <div class="pbox">
+        <div class="plbl">One-Time Purchase</div>
+        <div class="pbig" id="uprice">$2.49</div>
+        <div class="pnote">Instant access · No subscription ever</div>
+      </div>
+      <button class="ubuy" onclick="simPay()">Get Instant Access →</button>
+      <button class="uskip" onclick="closeOv('uovl')">Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// YouTube search URL builder — opens a YouTube search for the exercise + "how to"
+function ytUrl(name) {
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent('how to ' + name + ' exercise proper form');
+}
+
+// Override URLs for specific exercises where a more precise search is better
+const YT_OVERRIDES = {
+  'Jumping jacks':          'https://www.youtube.com/results?search_query=how+to+do+jumping+jacks+proper+form',
+  'Arm circles':            'https://www.youtube.com/results?search_query=arm+circles+warm+up+exercise+how+to',
+  'Torso rotations':        'https://www.youtube.com/results?search_query=standing+torso+rotation+exercise+how+to',
+  'Walking lunges':         'https://www.youtube.com/results?search_query=how+to+do+walking+lunges+proper+form',
+  'Glute bridges':          'https://www.youtube.com/results?search_query=how+to+do+glute+bridge+proper+form',
+  'High knees jog':         'https://www.youtube.com/results?search_query=high+knees+exercise+how+to+proper+form',
+  'Lateral shuffles':       'https://www.youtube.com/results?search_query=lateral+shuffle+exercise+how+to+form',
+  'Leg swings — forward':   'https://www.youtube.com/results?search_query=leg+swings+forward+warm+up+how+to',
+  'Hip circles':            'https://www.youtube.com/results?search_query=hip+circles+warm+up+exercise+how+to',
+  'Calf raises':            'https://www.youtube.com/results?search_query=how+to+do+calf+raises+proper+form',
+  'Cat-cow mobility':       'https://www.youtube.com/results?search_query=cat+cow+stretch+how+to+proper+form',
+  'Shoulder 90/90 stretch': 'https://www.youtube.com/results?search_query=shoulder+90+90+stretch+how+to',
+  'Wrist circles & finger fans': 'https://www.youtube.com/results?search_query=wrist+circles+finger+warm+up+exercise',
+  'Theraband internal/external rotation': 'https://www.youtube.com/results?search_query=theraband+shoulder+internal+external+rotation+how+to',
+  'Sleeper stretch':        'https://www.youtube.com/results?search_query=sleeper+stretch+shoulder+how+to',
+  'Wall slides':            'https://www.youtube.com/results?search_query=wall+slides+shoulder+exercise+how+to',
+  'Pendulum swings':        'https://www.youtube.com/results?search_query=shoulder+pendulum+swing+exercise+how+to',
+  'Cross-body shoulder stretch': 'https://www.youtube.com/results?search_query=cross+body+shoulder+stretch+how+to',
+  'Hip flexor couch stretch': 'https://www.youtube.com/results?search_query=couch+stretch+hip+flexor+how+to',
+  'Lateral band walks':     'https://www.youtube.com/results?search_query=lateral+band+walks+exercise+how+to',
+  'Split-step practice':    'https://www.youtube.com/results?search_query=tennis+split+step+how+to',
+  'Spider drill — half speed': 'https://www.youtube.com/results?search_query=tennis+spider+drill+how+to',
+  'Butt kicks':             'https://www.youtube.com/results?search_query=butt+kicks+exercise+how+to+proper+form',
+  'Nordic curl — slow eccentric': 'https://www.youtube.com/results?search_query=nordic+curl+exercise+how+to+proper+form',
+  'Copenhagen plank hold':  'https://www.youtube.com/results?search_query=copenhagen+plank+how+to+proper+form',
+  'RDL activation — bodyweight': 'https://www.youtube.com/results?search_query=bodyweight+romanian+deadlift+how+to',
+  'Piriformis stretch':     'https://www.youtube.com/results?search_query=piriformis+stretch+figure+four+how+to',
+  'Bird-dog holds':         'https://www.youtube.com/results?search_query=bird+dog+exercise+how+to+proper+form',
+  'Glute bridge with hold': 'https://www.youtube.com/results?search_query=glute+bridge+hold+exercise+how+to',
+  'Depth drop landing drill': 'https://www.youtube.com/results?search_query=depth+drop+landing+drill+how+to',
+  'Countermovement jump series': 'https://www.youtube.com/results?search_query=countermovement+jump+exercise+how+to',
+  'A-skip drill':           'https://www.youtube.com/results?search_query=a+skip+drill+running+how+to',
+  'B-skip drill':           'https://www.youtube.com/results?search_query=b+skip+drill+running+how+to',
+  'Dive landing rolls':     'https://www.youtube.com/results?search_query=goalkeeper+dive+technique+training',
+  'Supine hip external rotation': 'https://www.youtube.com/results?search_query=supine+hip+external+rotation+stretch+how+to',
+  'Kneeling frog stretch':  'https://www.youtube.com/results?search_query=frog+stretch+how+to+proper+form',
+  'Ankle circles — bilateral': 'https://www.youtube.com/results?search_query=ankle+circles+warm+up+how+to',
+  'Lat pull-down simulation': 'https://www.youtube.com/results?search_query=lat+pulldown+resistance+band+how+to',
+  'Serratus punch drill':   'https://www.youtube.com/results?search_query=serratus+punch+exercise+how+to',
+  'Seated trunk rotation with band': 'https://www.youtube.com/results?search_query=seated+trunk+rotation+resistance+band+how+to',
+  'Medicine ball rotational throw': 'https://www.youtube.com/results?search_query=medicine+ball+rotational+throw+how+to',
+  'One-handed putting strokes': 'https://www.youtube.com/results?search_query=golf+one+hand+putting+drill',
+  'Eyes-closed chip feel drill': 'https://www.youtube.com/results?search_query=golf+chipping+feel+drill+how+to',
+  'Clamshells':             'https://www.youtube.com/results?search_query=clamshell+exercise+how+to+proper+form',
+  'Eccentric heel drops':   'https://www.youtube.com/results?search_query=eccentric+heel+drops+calf+how+to',
+  'Plantar fascia ball roll': 'https://www.youtube.com/results?search_query=plantar+fascia+tennis+ball+massage+how+to',
+  'Dynamic quad stretch':   'https://www.youtube.com/results?search_query=dynamic+quad+stretch+walking+how+to',
+  'Karaoke (grapevine) run': 'https://www.youtube.com/results?search_query=karaoke+grapevine+run+exercise+how+to',
+  'Groin adductor stretch': 'https://www.youtube.com/results?search_query=groin+adductor+stretch+how+to',
+  'Streamline position holds': 'https://www.youtube.com/results?search_query=swimming+streamline+position+how+to',
+  'Fingertip drag drill — dry land': 'https://www.youtube.com/results?search_query=freestyle+swimming+fingertip+drag+drill+how+to',
+};
+
+function getYt(name) {
+  return YT_OVERRIDES[name] || ytUrl(name);
+}
+
+const SPORTS = [
+  {id:'tennis',label:'Tennis',icon:'🎾',
+   free:{title:'Foundation Tennis Warm-Up',desc:'Full-body activation for any tennis player · 8 min',focus:['Shoulder','Wrist','Hip Mobility','Footwork'],
+    ex:[{n:'Jumping jacks',h:'Full body activation, progressive tempo',d:'90 sec'},{n:'Arm circles',h:'Both directions, progressively larger',d:'60 sec'},{n:'Torso rotations',h:'Hands on hips, full twist each side',d:'60 sec'},{n:'Wrist circles & finger fans',h:'Critical for grip and racket control',d:'45 sec'},{n:'High knees jog',h:'On the spot, drive knees up',d:'60 sec'},{n:'Lateral shuffles',h:'Side-to-side, 5m each way',d:'60 sec'},{n:'Walking lunges',h:'10 each leg, feel the hip flexor',d:'60 sec'},{n:'Glute bridges',h:'8 reps, activate glutes pre-match',d:'45 sec'}]},
+   pro:[
+    {title:'Big Server Shoulder Protocol',desc:'Targeted pre-match routine for heavy hitters',price:'$2.49',focus:['Rotator Cuff','Stability','Serve Motion'],
+     ex:[{n:'Theraband internal/external rotation',h:'15 reps each direction, slow and controlled',d:'2 min'},{n:'Sleeper stretch',h:'Lying on side, internal rotation stretch — hold 30 sec each',d:'2 min'},{n:'Wall slides',h:'Arms flat against wall, slide up and down the wall',d:'90 sec'},{n:'Pendulum swings',h:'Relaxed arm circles from bent-over position',d:'60 sec'},{n:'Cross-body shoulder stretch',h:'Pull arm across body, hold 30 sec each side',d:'60 sec'},{n:'Arm circles',h:'Slow-motion serve motion activation',d:'60 sec'}]},
+    {title:'Baseliner Footwork Prime',desc:'Explosive legs & hip activation for power players',price:'$2.49',focus:['Hip Flexors','Explosive Legs','Direction Change'],
+     ex:[{n:'Hip flexor couch stretch',h:'Hold 60 sec each side, lunge against wall/couch',d:'2 min'},{n:'Glute bridges',h:'15 reps with 2-second hold at top',d:'90 sec'},{n:'Lateral band walks',h:'Resistance band around ankles, stay low',d:'2 min'},{n:'Split-step practice',h:'Simulate opponent contact point timing',d:'90 sec'},{n:'Lateral shuffles',h:'Baseline to net and back, 5 reps',d:'2 min'},{n:'Spider drill — half speed',h:'4-corner baseline drill, 50% pace',d:'2 min'}]},
+    {title:'Net Player Reaction Warm-Up',desc:'Volley readiness, wrist & reflex prime',price:'$1.99',focus:['Wrist Control','Reflex','Upper Body'],
+     ex:[{n:'Wrist circles & finger fans',h:'Finger splays and full wrist circles',d:'60 sec'},{n:'Arm circles',h:'Full range, build to fast tempo',d:'60 sec'},{n:'Lateral shuffles',h:'Short and explosive with quick stops',d:'90 sec'},{n:'High knees jog',h:'Reaction footwork rhythm',d:'60 sec'}]}
+   ]},
+  {id:'basketball',label:'Basketball',icon:'🏀',
+   free:{title:'Pre-Game Activation',desc:'Full-court ready in under 10 minutes · 10 min',focus:['Ankles','Hips','Core','Jump Prep'],
+    ex:[{n:'Jumping jacks',h:'Full body activation, 3 sets',d:'90 sec'},{n:'Hip circles',h:'Hands on hips, large circles each way',d:'45 sec'},{n:'High knees jog',h:'On the spot, drive knees up hard',d:'60 sec'},{n:'Lateral shuffles',h:'Baseline to free-throw line, both ways',d:'90 sec'},{n:'Leg swings — forward',h:'10 controlled swings each leg',d:'60 sec'},{n:'Calf raises',h:'15 reps on each foot, full range',d:'45 sec'},{n:'Walking lunges',h:'Down the court and back',d:'90 sec'},{n:'Glute bridges',h:'10 reps, hold at the top',d:'60 sec'}]},
+   pro:[
+    {title:'Explosive Leaper Jump Prep',desc:'Vertical activation for dunkers & rebounders',price:'$2.99',focus:['Glutes','Achilles','Fast Twitch'],
+     ex:[{n:'Depth drop landing drill',h:'Step off low box, absorb soft landing',d:'90 sec'},{n:'Calf raises',h:'Slow full range — use step edge if available',d:'2 min'},{n:'Glute bridges',h:'15 reps with 3-second hold each',d:'90 sec'},{n:'Walking lunges',h:'12 reps each leg, deep lunge',d:'2 min'},{n:'High knees jog',h:'Fast tempo, max knee drive',d:'60 sec'},{n:'Countermovement jump series',h:'3 sets of 4 progressive jumps, soft landing',d:'2 min'}]},
+    {title:'Guard Ball-Handling Prime',desc:'Handle activation for guards & playmakers',price:'$1.99',focus:['Wrist','Hand Speed','Fingertip Control'],
+     ex:[{n:'Wrist circles & finger fans',h:'Fingertip activation, full circles',d:'60 sec'},{n:'Arm circles',h:'Elbow and shoulder warm-up',d:'60 sec'},{n:'High knees jog',h:'Court-width footwork tempo',d:'90 sec'},{n:'Lateral shuffles',h:'Crossover and defensive footwork',d:'90 sec'}]},
+    {title:'Shooter Arm & Release Prep',desc:'Shooting arm readiness for consistent release',price:'$1.99',focus:['Elbow Alignment','Shoulder Stability','Release'],
+     ex:[{n:'Arm circles',h:'Progressive, keep shoulder loose',d:'90 sec'},{n:'Shoulder 90/90 stretch',h:'Open shooting shoulder fully',d:'60 sec each'},{n:'Wrist circles & finger fans',h:'Fingertip and wrist activation',d:'60 sec'},{n:'Glute bridges',h:'Core and base stability',d:'60 sec'}]}
+   ]},
+  {id:'soccer',label:'Soccer',icon:'⚽',
+   free:{title:'Match-Day Activation',desc:'Lower body and cardiovascular ready · 10 min',focus:['Hamstrings','Groin','Ankles','Cardio'],
+    ex:[{n:'High knees jog',h:'Easy to moderate tempo, 2 laps',d:'2 min'},{n:'Leg swings — forward',h:'10 each direction, each leg',d:'90 sec'},{n:'Groin adductor stretch',h:'Wide stance, shift side to side slowly',d:'60 sec'},{n:'Walking lunges',h:'10 reps each side down the pitch',d:'90 sec'},{n:'Karaoke (grapevine) run',h:'Both directions along the touchline',d:'90 sec'},{n:'Hip circles',h:'10 each direction, large range',d:'60 sec'},{n:'Calf raises',h:'20 reps each foot',d:'60 sec'},{n:'Glute bridges',h:'Hip activation before sprinting',d:'60 sec'}]},
+   pro:[
+    {title:"Striker's Explosive First Step",desc:'Detonation & sprint activation for forwards',price:'$2.99',focus:['Hip Flexors','Fast Twitch','Acceleration'],
+     ex:[{n:'Hip flexor couch stretch',h:'60 sec hold each side',d:'2 min'},{n:'A-skip drill',h:'Technical marching run with high knee drive',d:'60 sec'},{n:'B-skip drill',h:'Extended leg cycle at top of skip',d:'60 sec'},{n:'Walking lunges',h:'Exaggerated stride, 15 each leg',d:'2 min'},{n:'High knees jog',h:'Build progressively to max speed over 30m',d:'90 sec'},{n:'Lateral shuffles',h:'Quick stops and explosive direction changes',d:'2 min'}]},
+    {title:'Goalkeeper Dive & Reaction Prep',desc:'Lateral mobility and wrist prime for keepers',price:'$2.99',focus:['Lateral Hip','Wrists','Dive Landing'],
+     ex:[{n:'Lateral shuffles',h:'Extended range with sharp stops',d:'2 min'},{n:'Shoulder 90/90 stretch',h:'Shoulder opening for dive reaches',d:'90 sec each'},{n:'Dive landing rolls',h:'Controlled sideways fall on grass, both sides',d:'90 sec'},{n:'Hip circles',h:'Full lateral range for diving coverage',d:'90 sec'},{n:'Wrist circles & finger fans',h:'Wrist load for punch clears and saves',d:'60 sec'}]},
+    {title:'Hamstring & Groin Protection',desc:'For players with tightness or injury history',price:'$1.99',focus:['Hamstrings','Groin','Flexibility'],
+     ex:[{n:'Nordic curl — slow eccentric',h:'Partner holds ankles, lower slowly — 5 reps',d:'2 min'},{n:'Copenhagen plank hold',h:'Adductor activation, 30 sec each side',d:'2 min'},{n:'Groin adductor stretch',h:'Wide stance rock, 60 sec',d:'60 sec'},{n:'Leg swings — forward',h:'Progressive range, relaxed pendulum',d:'2 min'},{n:'Glute bridges',h:'Hamstring and glute co-activation',d:'90 sec'}]}
+   ]},
+  {id:'running',label:'Running',icon:'🏃',
+   free:{title:'Pre-Run Dynamic Activation',desc:'From standing still to race-ready · 8 min',focus:['Calves','Achilles','Hip Flexors','Glutes'],
+    ex:[{n:'Walking lunges',h:'10 reps each side, easy tempo',d:'90 sec'},{n:'Leg swings — forward',h:'10 swings each leg, progressively higher',d:'60 sec'},{n:'High knees jog',h:'Exaggerated drive, 20 each side',d:'45 sec'},{n:'Calf raises',h:'15 reps on each foot',d:'45 sec'},{n:'Hip circles',h:'Large circles, 10 each direction',d:'60 sec'},{n:'Lateral shuffles',h:'30m each direction',d:'60 sec'},{n:'Glute bridges',h:'10 reps, activate before running',d:'60 sec'}]},
+   pro:[
+    {title:'5K / 10K Race Day Prime',desc:'Sharpen neuromuscular speed before your race',price:'$1.99',focus:['Lactate Prep','Fast Twitch','Stride Efficiency'],
+     ex:[{n:'Walking lunges',h:'Exaggerated stride, 15 each leg',d:'2 min'},{n:'High knees jog',h:'Build to max speed over 40m, 3 reps',d:'2 min'},{n:'A-skip drill',h:'Technical running form activation',d:'60 sec'},{n:'Butt kicks',h:'Heel to glute, running motion, 20 each',d:'45 sec'},{n:'Lateral shuffles',h:'Neural activation drill',d:'60 sec'},{n:'Calf raises',h:'Explosive fast raises, 20 each foot',d:'60 sec'}]},
+    {title:'Achilles & Plantar Fascia Shield',desc:'For runners with tight heels or foot history',price:'$2.49',focus:['Achilles','Plantar Fascia','Ankle Mobility'],
+     ex:[{n:'Plantar fascia ball roll',h:'Tennis ball under arch, 60 sec each foot',d:'2 min'},{n:'Calf raises',h:'Slow eccentric, full range off step edge',d:'3 min'},{n:'Eccentric heel drops',h:'Lower slowly off step edge, 10 reps each foot',d:'3 min'},{n:'Cat-cow mobility',h:'10 reps — loosen lumbar chain',d:'90 sec'},{n:'Ankle circles — bilateral',h:'Full circles, 20 each direction each ankle',d:'90 sec'}]}
+   ]},
+  {id:'golf',label:'Golf',icon:'⛳',
+   free:{title:'Pre-Round Mobility Warm-Up',desc:'Swing-ready in 8 minutes, no hitting required · 8 min',focus:['Thoracic Spine','Hip Rotation','Shoulders','Wrists'],
+    ex:[{n:'Torso rotations',h:'Full shoulder turn, build range each rep',d:'90 sec'},{n:'Hip circles',h:'Simulate hip clearance in golf swing',d:'90 sec'},{n:'Cat-cow mobility',h:'10 reps — critical for lower back health',d:'90 sec'},{n:'Arm circles',h:'Both directions progressively larger',d:'60 sec'},{n:'Walking lunges',h:'Trail leg hip flexor stretch',d:'60 sec'},{n:'Wrist circles & finger fans',h:'Grip and club-feel activation',d:'60 sec'},{n:'Glute bridges',h:'Loads glutes for rotational power',d:'60 sec'}]},
+   pro:[
+    {title:'Driver Distance Power Sequence',desc:'Rotational power loading for max distance off tee',price:'$2.49',focus:['X-Factor Stretch','Coil','Hip-Shoulder Separation'],
+     ex:[{n:'Seated trunk rotation with band',h:'Resist with opposite hand, 15 reps each side',d:'90 sec'},{n:'Torso rotations',h:'Deep rotation, progressive range',d:'2 min'},{n:'Hip circles',h:'Full range hip loading and clearance',d:'90 sec'},{n:'Medicine ball rotational throw',h:'Against wall, 8 reps each side',d:'2 min'},{n:'Glute bridges',h:'Explosive hip drive activation, 12 reps',d:'90 sec'},{n:'Arm circles',h:'Shoulder and lat loosening, large circles',d:'60 sec'}]},
+    {title:'Short Game Wrist Activation',desc:'Putting and chipping hands readiness',price:'$1.99',focus:['Wrist Stability','Fine Motor','Soft Hands'],
+     ex:[{n:'Wrist circles & finger fans',h:'Full range, soft and slow',d:'90 sec'},{n:'Arm circles',h:'Elbow and forearm loosening',d:'60 sec'},{n:'One-handed putting strokes',h:'5 reps each hand on practice green',d:'2 min'},{n:'Eyes-closed chip feel drill',h:'5 chips, focus on feel not result',d:'2 min'}]},
+    {title:'Lower Back & Hip Protection',desc:'Essential for golfers with back history',price:'$2.49',focus:['Lumbar','Glute Activation','Core Stability'],
+     ex:[{n:'Cat-cow mobility',h:'15 reps, controlled breath-led movement',d:'2 min'},{n:'Glute bridges',h:'3-second hold at top, 12 reps',d:'90 sec'},{n:'Bird-dog holds',h:'Opposite arm and leg, 10 each side',d:'2 min'},{n:'Piriformis stretch',h:'Figure-4 lying on back, 30 sec each',d:'2 min'},{n:'Hip circles',h:'Deep range, build with each circle',d:'90 sec'}]}
+   ]},
+  {id:'baseball',label:'Baseball',icon:'⚾',
+   free:{title:'Pre-Game Arm & Hip Activation',desc:'Arm, hip, and rotational readiness · 10 min',focus:['Throwing Arm','Hip Rotation','Core'],
+    ex:[{n:'Arm circles',h:'Both directions, progressively bigger',d:'90 sec'},{n:'Torso rotations',h:'Bat across shoulders, rotate fully',d:'60 sec'},{n:'Shoulder 90/90 stretch',h:'Door frame or fence post, both sides',d:'60 sec each'},{n:'Hip circles',h:'Athletic stance hip mobility',d:'60 sec'},{n:'Walking lunges',h:'Hamstring and hip stretch, 10 each leg',d:'90 sec'},{n:'High knees jog',h:'Base-running and foot activation',d:'60 sec'},{n:'Glute bridges',h:'Hip hinge pattern for hitting power',d:'60 sec'}]},
+   pro:[
+    {title:'Pitcher Arm Care Protocol',desc:'Full arm readiness before your start',price:'$3.49',focus:['Rotator Cuff','Elbow','Forearm'],
+     ex:[{n:'Pendulum swings',h:'Bent-over, relaxed arm circles — truly loose',d:'90 sec'},{n:'Theraband internal/external rotation',h:'Elbow at 90°, 15 slow reps each direction',d:'2 min'},{n:'Shoulder 90/90 stretch',h:'Full 30-second hold each side',d:'2 min'},{n:'Wrist circles & finger fans',h:'Forearm and wrist activation',d:'90 sec'},{n:'Torso rotations',h:'Full rotation — simulate pitching motion',d:'60 sec'},{n:'Arm circles',h:'Progressive build to full range',d:'90 sec'}]},
+    {title:"Hitter's Hip & Rotational Power",desc:'Load and fire your hips for extra-base power',price:'$2.49',focus:['Hip Load','Separation','Transfer'],
+     ex:[{n:'Hip circles',h:'Deep range, 15 each direction',d:'90 sec'},{n:'Torso rotations',h:'Full hip-shoulder separation feel',d:'90 sec'},{n:'Walking lunges',h:'Exaggerated stride for hip flexor opening',d:'2 min'},{n:'Glute bridges',h:'Explosive pop at top, 12 reps',d:'90 sec'},{n:'Medicine ball rotational throw',h:'Against wall, simulate swing, 8 reps each side',d:'2 min'}]},
+    {title:'Catcher Squat & Knee Prep',desc:'Protect the knees and hips behind the plate',price:'$1.99',focus:['Knee','Hip Flexors','Ankle Mobility'],
+     ex:[{n:'Ankle circles — bilateral',h:'Full circles, 20 each direction each ankle',d:'60 sec'},{n:'Walking lunges',h:'Deep lunge — feel knee tracking',d:'2 min'},{n:'Hip flexor couch stretch',h:'60 sec each side, really sink in',d:'2 min'},{n:'Calf raises',h:'Full range, 20 each foot',d:'90 sec'},{n:'Glute bridges',h:'Explosive jump-up simulation from low position',d:'90 sec'}]}
+   ]},
+  {id:'volleyball',label:'Volleyball',icon:'🏐',
+   free:{title:'Pre-Match Activation',desc:'Shoulder, ankle, and jump readiness · 8 min',focus:['Shoulders','Ankles','Jump Prep','Core'],
+    ex:[{n:'Jumping jacks',h:'Easy tempo whole-body warm-up',d:'2 min'},{n:'Arm circles',h:'Full range, progressive speed',d:'60 sec'},{n:'Shoulder 90/90 stretch',h:'Open the shoulder before spiking',d:'60 sec each'},{n:'Calf raises',h:'Ankle prep for repeated jumping',d:'60 sec'},{n:'Lateral shuffles',h:'Full court width, both directions',d:'90 sec'},{n:'Glute bridges',h:'Activate glutes for jump power',d:'60 sec'},{n:'High knees jog',h:'Approach footwork activation',d:'60 sec'}]},
+   pro:[
+    {title:'Outside Hitter Arm Swing Activation',desc:'Maximize shoulder speed and power at the net',price:'$2.49',focus:['Shoulder Rotation','Elbow','Approach'],
+     ex:[{n:'Arm circles',h:'Progressive then max range, both directions',d:'90 sec'},{n:'Theraband internal/external rotation',h:'Arm at 90°, resist internal rotation, 15 reps',d:'2 min'},{n:'Shoulder 90/90 stretch',h:'Full hold each side',d:'2 min'},{n:'Jumping jacks',h:'Explosive arm swing version',d:'60 sec'},{n:'Lateral shuffles',h:'3-step and 4-step approach pattern',d:'2 min'}]},
+    {title:'Libero & Setter Floor Mobility',desc:'Dig-ready and floor-work activation',price:'$1.99',focus:['Hip Flexors','Wrists','Floor Movement'],
+     ex:[{n:'Hip circles',h:'Full lateral range for floor coverage',d:'90 sec'},{n:'Wrist circles & finger fans',h:'Setting and passing hand activation',d:'60 sec'},{n:'Walking lunges',h:'Controlled, low-position lunge practice',d:'2 min'},{n:'Lateral shuffles',h:'Dig footwork simulation, low and quick',d:'90 sec'},{n:'Glute bridges',h:'Hip flexor counter and core activation',d:'60 sec'}]}
+   ]},
+  {id:'swimming',label:'Swimming',icon:'🏊',
+   free:{title:'Poolside Warm-Up Activation',desc:'Shoulder, hip, and ankle mobility · 7 min',focus:['Shoulders','Thoracic Spine','Ankles','Hips'],
+    ex:[{n:'Arm circles',h:'Both directions progressively larger',d:'60 sec'},{n:'Shoulder 90/90 stretch',h:'Hold 30 sec each side, open chest',d:'60 sec'},{n:'Torso rotations',h:'Thoracic opening — simulate stroke rotation',d:'60 sec'},{n:'Hip circles',h:'Simulate hip rotation in freestyle stroke',d:'60 sec'},{n:'Calf raises',h:'Pointed-toe holds, full ankle activation',d:'60 sec'},{n:'Glute bridges',h:'Core and hip activation',d:'45 sec'},{n:'Jumping jacks',h:'Raise heart rate before entering pool',d:'60 sec'}]},
+   pro:[
+    {title:'Freestyle Sprint Shoulder Prime',desc:'Rotator cuff and catch-phase activation',price:'$2.49',focus:['Catch Phase','Rotator Cuff','Lat Activation'],
+     ex:[{n:'Arm circles',h:'Max range — simulate freestyle recovery',d:'90 sec'},{n:'Shoulder 90/90 stretch',h:'Internal rotation hold, 90 sec each',d:'3 min'},{n:'Lat pull-down simulation',h:'Resistance band — mimic catch and pull',d:'2 min'},{n:'Torso rotations',h:'Mimic body rotation in freestyle',d:'60 sec'},{n:'Fingertip drag drill — dry land',h:'High elbow recovery simulation',d:'60 sec'},{n:'Wrist circles & finger fans',h:'Fingertip entry activation',d:'60 sec'}]},
+    {title:'Breaststroke Hip & Knee Prep',desc:'Protect the knees with proper mobility activation',price:'$2.49',focus:['Hip External Rotation','Knee','Frog Kick'],
+     ex:[{n:'Supine hip external rotation',h:'Lying on back, feet out frog position — hold',d:'90 sec'},{n:'Clamshells',h:'Side-lying, 15 reps each side',d:'2 min'},{n:'Kneeling frog stretch',h:'Wide knees, rock forward gently',d:'90 sec'},{n:'Hip circles',h:'Frog-kick range of motion circles',d:'2 min'},{n:'Glute bridges',h:'Hip external rotation activation',d:'90 sec'}]}
+   ]}
+];
+
+let tSec=0, tRun=false, tIv=null, rSteps=[], curSport='';
+
+function pd(s){const m=s.match(/(\d+)\s*min/),sc=s.match(/(\d+)\s*sec/);return(m?+m[1]*60:0)+(sc?+sc[1]:0)||60}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function closeOv(id){document.getElementById(id).classList.remove('open');if(id==='wovl')resetT()}
+
+function buildPill(s){
+  const b=document.createElement('button');
+  b.className='spill'+(s.id==='tennis'?' active':'');
+  b.dataset.id=s.id;
+  b.innerHTML=`<span style="font-size:16px">${s.icon}</span>${s.label}`;
+  b.onclick=()=>{
+    document.querySelectorAll('.spill').forEach(p=>p.classList.toggle('active',p.dataset.id===s.id));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+s.id));
+  };
+  return b;
+}
+
+function exRow(e,i){
+  const url=getYt(e.n);
+  return `<div class="exrow">
+    <span class="exn">${String(i+1).padStart(2,'0')}</span>
+    <div class="exb">
+      <div class="exname">
+        <span class="exname-text">${e.n}</span>
+        <a class="vlink" href="${url}" target="_blank" rel="noopener">
+          <span class="vlink-play">▶</span> Watch video
+        </a>
+      </div>
+      <div class="exnote">${e.h}</div>
+    </div>
+    <span class="exdur">${e.d}</span>
+  </div>`;
+}
+
+function buildPanel(s){
+  const f=s.free;
+  const fc=`<div class="card">
+    <div class="cacc free"></div>
+    <div class="ctop">
+      <div class="cmeta"><span class="tag tag-f">Free Forever</span><span class="ptag">FREE</span></div>
+      <div class="ctitle">${f.title}</div>
+      <div class="cdesc">${f.desc}</div>
+    </div>
+    <div class="chips">${f.focus.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    <div class="exlist">${f.ex.map((e,i)=>exRow(e,i)).join('')}</div>
+    <div class="cfoot"><button class="cbtn cbtn-f" onclick='openW(${JSON.stringify(s.label)},${JSON.stringify(f)})'>▶ Start Routine</button></div>
+  </div>`;
+
+  const pcs=s.pro.map(p=>`<div class="card">
+    <div class="cacc pro"></div>
+    <div class="ctop">
+      <div class="cmeta"><span class="tag tag-p">Pro</span><span class="ptag">${p.price} <small>one-time</small></span></div>
+      <div class="ctitle">${p.title}</div>
+      <div class="cdesc">${p.desc}</div>
+    </div>
+    <div class="chips">${p.focus.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    <div class="exlist">
+      ${p.ex.slice(0,3).map((e,i)=>exRow(e,i)).join('')}
+      <div class="lrow">+ ${p.ex.length-3} more exercises unlocked after purchase</div>
+    </div>
+    <div class="cfoot"><button class="cbtn cbtn-p" onclick='openU(${JSON.stringify(p.title)},${JSON.stringify(p.desc)},${JSON.stringify(p.price)})'>Unlock for ${p.price} →</button></div>
+  </div>`).join('');
+
+  return `<div class="panel${s.id==='tennis'?' active':''}" id="p-${s.id}">
+    <div class="wrap">
+      <div class="phdr">
+        <div>
+          <div class="ptitle">${s.icon} ${s.label}</div>
+          <div class="psub">1 free baseline routine · ${s.pro.length} pro routine${s.pro.length>1?'s':''} · every exercise links to a how-to video</div>
+        </div>
+        <span class="flabel">Baseline always free</span>
+      </div>
+      <div class="cgrid">${fc}${pcs}</div>
+    </div>
+  </div>`;
+}
+
+const sc=document.getElementById('sscroll'), pe=document.getElementById('panels');
+SPORTS.forEach(s=>{sc.appendChild(buildPill(s)); pe.innerHTML+=buildPanel(s);});
+
+function openW(sport,r){
+  resetT(); rSteps=r.ex; curSport=sport;
+  tSec=rSteps.reduce((a,e)=>a+pd(e.d),0)||300;
+  document.getElementById('wsport').textContent=sport.toUpperCase();
+  document.getElementById('wname').textContent=r.title;
+  document.getElementById('wdesc').textContent=r.desc;
+  document.getElementById('tdisp').textContent=fmt(tSec);
+  document.getElementById('slist').innerHTML=rSteps.map((e,i)=>`
+    <div class="srow" id="sr-${i}">
+      <div class="sorb" id="so-${i}">${i+1}</div>
+      <div class="sinfo">
+        <div class="sname-row">
+          <span class="sname">${e.n}</span>
+          <a class="svid" href="${getYt(e.n)}" target="_blank" rel="noopener">▶ video</a>
+        </div>
+        <div class="sh">${e.h}</div>
+        <div class="st">${e.d}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('wovl').classList.add('open');
+}
+
+function openU(name,desc,price){
+  document.getElementById('uname').textContent=name;
+  document.getElementById('udesc').textContent=desc;
+  document.getElementById('uprice').textContent=price;
+  document.getElementById('uovl').classList.add('open');
+}
+
+function toggleT(){
+  if(tRun){
+    clearInterval(tIv); tRun=false;
+    document.getElementById('pbtn').textContent='▶ Resume';
+  } else {
+    tRun=true;
+    document.getElementById('pbtn').textContent='⏸ Pause';
+    tIv=setInterval(()=>{
+      if(tSec>0){
+        tSec--; document.getElementById('tdisp').textContent=fmt(tSec); hlStep();
+      } else {
+        clearInterval(tIv); tRun=false;
+        document.getElementById('pbtn').textContent='✓ Done!';
+        document.getElementById('tstep').textContent="Warm-up complete — go get 'em!";
+      }
+    },1000);
+  }
+}
+
+function resetT(){
+  clearInterval(tIv); tRun=false;
+  tSec=rSteps.reduce((a,e)=>a+pd(e.d),0)||300;
+  document.getElementById('tdisp').textContent=fmt(tSec);
+  document.getElementById('tstep').textContent='Press play to begin';
+  document.getElementById('pbtn').textContent='▶ Start';
+  document.querySelectorAll('.sorb').forEach(o=>o.className='sorb');
+}
+
+function hlStep(){
+  const tot=rSteps.reduce((a,e)=>a+pd(e.d),0)||300;
+  const el=tot-tSec; let cum=0, act=0;
+  for(let i=0;i<rSteps.length;i++){
+    const d=pd(rSteps[i].d);
+    if(el>=cum&&el<cum+d){act=i;break;}
+    if(el>=cum+d)act=Math.min(i+1,rSteps.length-1);
+    cum+=d;
+  }
+  document.querySelectorAll('.sorb').forEach((o,i)=>{
+    o.className='sorb'+(i<act?' done':i===act?' on':'');
+  });
+  document.getElementById('tstep').textContent=rSteps[act]?rSteps[act].n:'';
+  const r=document.getElementById('sr-'+act);
+  if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function simPay(){
+  closeOv('uovl');
+  setTimeout(()=>alert('💳 Connect this to a Stripe Payment Link to accept real payments.\n\nCreate one at stripe.com/payment-links — no code required.'),200);
+}
+
+document.querySelectorAll('.ov').forEach(o=>{
+  o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));
+});
+</script>
+</body>
+</html>
